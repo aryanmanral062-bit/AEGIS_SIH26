@@ -1,0 +1,25 @@
+﻿# Render Blueprint (Infrastructure as Code)
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: aegis-backend
+    env: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: AEGIS_APP_ENV
+        value: production
+      - key: AEGIS_DEBUG
+        value: "false"
+      - key: AEGIS_MONGODB_URI
+        sync: false
+      - key: AEGIS_MONGODB_DB_NAME
+        value: aegis_db
+      - key: AEGIS_ALLOWED_ORIGINS
+        value: "*"
+      - key: AEGIS_IMD_API_KEY
+        value: ""
+      - key: AEGIS_IMD_USE_MOCK_FALLBACK
+        value: "true"

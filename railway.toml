@@ -1,0 +1,19 @@
+﻿# Railway Deployment Configuration
+# https://docs.railway.app/reference/railway-toml
+
+[build]
+builder = "docker"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+
+[env]
+AEGIS_APP_ENV = "production"
+AEGIS_DEBUG = "false"
+AEGIS_MONGODB_DB_NAME = "aegis_db"
+AEGIS_ALLOWED_ORIGINS = "*"
+AEGIS_IMD_API_KEY = ""
+AEGIS_IMD_USE_MOCK_FALLBACK = "true"
