@@ -55,3 +55,19 @@ async def health_check() -> Dict[str, Any]:
         "version": settings.app_version,
         "database": db_status,
     }
+
+@router.get("/", tags=["Health"])
+async def root_redirect():
+    """Root endpoint."""
+    return {"message": "Welcome to AEGIS API", "docs": "/docs", "health": "/health"}
+
+@router.get("/live", tags=["Health"])
+async def liveness_probe():
+    """Kubernetes liveness probe."""
+    return {"status": "alive"}
+
+@router.get("/ready", tags=["Health"])
+async def readiness_probe():
+    """Kubernetes readiness probe."""
+    # Basically same as health check but can be restricted just for K8s readiness
+    return await health_check()
